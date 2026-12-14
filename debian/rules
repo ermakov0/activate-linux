@@ -1,0 +1,39 @@
+#!/usr/bin/make -f
+
+# See debhelper(7) (uncomment to enable).
+# Output every command that modifies files on the build system.
+#export DH_VERBOSE = 1
+
+export DPKG_EXPORT_BUILDFLAGS = 1
+export DEB_BUILD_HARDENING = 1
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+include /usr/share/dpkg/buildflags.mk
+export CFLAGS += $(CPPFLAGS)
+
+export PREFIX = /usr
+
+BUILD_X11 := debian/build-x11
+BUILD_WL  := debian/build-wayland
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	mkdir -p $(BUILD_X11) $(BUILD_WL)
+	cp -av src Makefile *.xml *.1 *.md $(BUILD_X11)/
+	cp -av src Makefile *.xml *.1 *.md $(BUILD_WL)/
+
+override_dh_auto_build:
+	dh_auto_build --builddirectory=$(BUILD_X11) -- backends=x11
+	dh_auto_build --builddirectory=$(BUILD_WL)  -- backends=wayland
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	dh_auto_install --builddirectory=$(BUILD_X11) \
+        --destdir=debian/activate-linux-x11     -- backends=x11
+	dh_auto_install --builddirectory=$(BUILD_WL)  \
+        --destdir=debian/activate-linux-wayland -- backends=wayland
+
+override_dh_auto_clean:
+	rm -rf $(BUILD_X11) $(BUILD_WL)

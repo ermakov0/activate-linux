@@ -1,0 +1,49 @@
+Source: activate-linux
+Section: x11
+Maintainer: Alexander Ermakov <ermakovav@altgtu.ru>
+Build-Depends:
+ debhelper-compat (= 14),
+ libcairo2-dev,
+ libconfig-dev,
+ libpango1.0-dev,
+ libwayland-dev,
+ libxext-dev,
+ libxfixes-dev,
+ libxi-dev,
+ libxinerama-dev,
+ libxrandr-dev,
+ libxt-dev,
+ wayland-protocols,
+ x11proto-core-dev,
+ x11proto-dev,
+Standards-Version: 4.7.4
+Homepage: https://github.com/MrGlockenspiel/activate-linux
+Vcs-Git: https://salsa.debian.org/ermakovav/activate-linux.git
+Vcs-Browser: https://salsa.debian.org/ermakovav/activate-linux
+
+# +manpage
+# +systemd/user/
+
+Package: activate-linux-x11
+Architecture: any
+Provides:
+ activate-linux,
+Conflicts:
+ activate-linux-wayland,
+Replaces:
+ activate-linux-wayland,
+Description: "Activate Windows" watermark for Linux (X11 backend)
+ A joke program that draws the "Activate Linux" watermark on your desktop.
+ This package is built with the X11 backend only.
+
+Package: activate-linux-wayland
+Architecture: any
+Provides:
+ activate-linux,
+Conflicts:
+ activate-linux-x11,
+Replaces:
+ activate-linux-x11,
+Description: "Activate Windows" watermark for Linux (Wayland backend)
+ A joke program that draws the "Activate Linux" watermark on your desktop.
+ This package is built with the Wayland backend only.

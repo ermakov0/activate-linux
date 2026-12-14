@@ -1,0 +1,5 @@
+activate-linux (1.2.0-1) unstable; urgency=medium
+
+  * Initial release (Closes: #-1)
+
+ -- Alexander Ermakov <ermakovav@altgtu.ru>  Mon, 14 Dec 2026 10:14:57 +0700
